@@ -1,0 +1,57 @@
+ion-title {
+    text-align: left;
+}
+
+ion-content {
+    --ion-background-color: white;
+}
+
+.title1 {
+    font-size: 12px;
+}
+
+.title2 {
+    font-size: 12px;
+    text-align: center;
+}
+
+.login {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login2 {
+    position: relative;
+    font-size: 25px;
+    top: 7px;
+    right: -5px;
+}
+
+ion-item {
+    --background:  #fffffff6;
+    border-radius: 10px;
+}
+
+.col1 {
+    margin-top: 10px;
+    border-color: #050505;
+}
+
+.row3 {
+    margin-top: 30px;
+}
+
+.row4 {
+    margin-top: 20px;
+}
+
+.btn1 {
+    --background: #eb0023;
+    --color: white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+}
+
+.ionicons {
+    font-size: 20px;
+}

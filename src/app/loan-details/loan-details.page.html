@@ -1,0 +1,187 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Loan Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="content-bg">
+
+  <ion-row *ngIf="loan.status === 'completed'" class="row1">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name white">
+            Loan Status
+          </div>
+          <div class="name2 white">
+            {{loan.status | titlecase}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+  <ion-row *ngIf="loan.status !== 'completed'" class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name white">
+            Loan Status
+          </div>
+          <div class="name2 white">
+            {{loan.status | titlecase}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+
+  <ion-row class="row3">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name grey">
+            Total Repayment Amount
+          </div>
+          <div *ngIf="loan.status !== 'completed'" class="name22 red">
+            <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.total | number:'.2-2'}}
+          </div>
+          <div *ngIf="loan.status === 'completed'" class="name22 green">
+            <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.total | number:'.2-2'}}
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="5">
+          <div class="title1 grey">
+            Start Date
+          </div>
+          <div class="title2 black">
+            {{loan.start_date}}
+          </div>
+        </ion-col>
+        <ion-col size="2">
+          <div class="black center icon3">
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+          </div>
+        </ion-col>
+        <ion-col size="5">
+          <div class="title11 grey">
+            End Date
+          </div>
+          <div class="title22 black">
+            {{loan.end_date}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row5">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="5">
+          <div class="title20 grey">
+            Principal
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div class="title30 black">
+            <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.amount | number:'.2-2'}}
+          </div>
+        </ion-col>
+        <ion-col size="5">
+          <div class="title20 grey">
+            Interest
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div class="title30 black">
+            <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.interest | number:'.2-2'}}
+          </div>
+        </ion-col>
+        <ion-col size="5">
+          <div class="title20 grey">
+            Overdue Charge
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div class="title30 black">
+            <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.overdue_charge | number:'.2-2'}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row5">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="5">
+          <div class="title20 grey">
+            Contract ID
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div class="title30 black">
+            {{loan.loan_id}}
+          </div>
+        </ion-col>
+        <ion-col size="5">
+          <div class="title20 grey">
+            Loan Type
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div *ngIf="loan.type === 'instant_cash_loan'" class="title30 black">
+            Instant Cash Loan
+          </div>
+          <div *ngIf="loan.type === 'mobile_topup_loan'" class="title30 black">
+            Mobile Topup Loan
+          </div>
+          <div *ngIf="loan.type === 'business_loan'" class="title30 black">
+            Business Loan
+          </div>
+          <div *ngIf="loan.type === 'utility_loan'" class="title30 black">
+            Utility Loan
+          </div>
+        </ion-col>
+        <ion-col size="5">
+          <div class="title20 grey">
+            Duration
+          </div>
+        </ion-col>
+        <ion-col size="7">
+          <div class="title30 black">
+            {{loan.period}} {{loan.duration | titlecase}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+</ion-content>
+
+<ion-footer *ngIf="loan.status !== 'completed' && loan.status !== 'disbursing' && loan.status !== 'pending' && loan.status !== 'reected'" class="ion-no-border">
+    <ion-row>
+      <ion-col class="col12" size="8">
+        <div class="footer1 red">
+          <span class="small black">{{loan.country_currency_symbol}}</span> {{loan.total | number:'.2-2'}}
+        </div>
+        <div class="footer2 grey">
+          Total Repayment Amount
+        </div>
+      </ion-col>
+      <ion-col (click)="payNow(loan.total)" class="col22" size="4">
+        <div class="footer3">
+          Pay Now
+        </div>
+      </ion-col>
+    </ion-row>
+</ion-footer>

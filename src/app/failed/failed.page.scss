@@ -1,0 +1,51 @@
+.row4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.title1 {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.avatar {
+    img {
+        height: 250px;
+        width: 250px;
+        display: block;
+        margin: auto;
+    }
+}
+
+.title2 {
+    font-size: 12px;
+    text-align: center;
+}
+
+.icon1 {
+    margin-top: 10px;
+    font-size: 35px;
+    text-align: right;
+}
+
+.icon2 {
+    margin-top: 10px;
+    font-size: 35px;
+    text-align: left;
+}
+
+.btn1 {
+    --background: #2C3539;
+    --color: white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+}
+
+.row3 {
+    margin-top: 30px;
+}
+
+.row5 {
+    margin-top: 20px;
+}

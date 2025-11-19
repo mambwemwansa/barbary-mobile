@@ -1,0 +1,47 @@
+.margin {
+    margin-top: 20%;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 20%;
+}
+
+.title {
+    font-style: bold;
+    font-weight: 700;
+    font-size: 20px;
+    color: black;
+    text-align: center;
+}
+
+.body {
+    margin-top: 10%;
+    font-size: 12px;
+    color: #646464;
+    text-align: center;  
+}
+
+.image {
+    margin-top: 10%;
+    margin-bottom: 10%;
+    img {
+        display: block;
+        height: 150px;
+        width: 150px;
+        margin: auto;
+        justify-content: center;
+    }
+}
+
+.button-row {
+	margin-top: 5%;
+	margin-bottom: 5%;
+}
+
+.login-btn {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+    color: black;
+    --border-color: #C4C4C4;
+}

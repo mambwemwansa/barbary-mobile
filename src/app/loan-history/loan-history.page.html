@@ -1,0 +1,55 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Loan History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-bg">
+
+  <ion-card *ngFor="let item of loans" (click)="goToLoanDetails(item)" class="card">
+    <ion-row class="padding">
+      <ion-col size="7">
+        <div class="amount black">
+          {{item.country_currency_symbol}}{{item.amount | number:'.2-2'}}
+        </div>
+        <div class="amount2">
+          Loan Amount
+        </div>
+      </ion-col>
+      <ion-col size="5">
+        <div *ngIf="item.status !== 'completed'" class="amount3">
+          {{item.status | titlecase}}
+        </div>
+        <div *ngIf="item.status === 'completed'" class="amount33">
+          {{item.status | titlecase}}
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="amount2">
+          Start Date: {{item.start_date_str | date: 'dd-MM-yyyy'}}
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="amount22">
+          End Date: {{item.end_date_str | date: 'dd-MM-yyyy'}}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+
+  <div *ngIf="loans.length === 0" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/history.svg">
+    </div>
+    <div class="empty-title">
+      You have not taken any loans yet!
+    </div>
+  </div>
+
+
+</ion-content>

@@ -1,0 +1,132 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar (click)="dismiss()">
+    <ion-icon class="icon1 grey" name="remove-outline"></ion-icon>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-row class="padding2">
+    <ion-col size="11">
+      <div class="trans1 black">
+       All Services
+      </div>
+    </ion-col>
+    <ion-col size="1">
+      <div (click)="dismiss()" class="trans black">
+        <ion-icon name="close-outline"></ion-icon>
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card (click)="goToWithdrawLoan()">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="cash-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Instant <br>Cash Loan
+            </div>
+            <div class="small grey">
+              Up to N100,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card (click)="goToWithdrawLoan()">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Airtime/ <br>Data Loan
+            </div>
+            <div class="small grey">
+              Up to N20,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card (click)="goToWithdrawLoan()">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="business-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Business <br>Loan
+            </div>
+            <div class="small grey">
+              Up to N2 Million
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+    
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card (click)="goToWithdrawLoan()">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="home-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Utility <br>Loan
+            </div>
+            <div class="small grey">
+              Up to N50,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card>
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="card-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Virtual <br>Cards
+            </div>
+            <div class="small grey">
+              USD, NGN Cards
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+  
+    <ion-col class="ion-no-padding col2" size="6">
+      <ion-card>
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="icon2 black">
+                <ion-icon name="wallet-outline"></ion-icon>
+            </div>
+            <div class="head black">
+              Virtual <br>Accounts
+            </div>
+            <div class="small grey">
+                USD, NGN Accounts
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
+</ion-content>

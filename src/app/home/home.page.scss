@@ -1,0 +1,231 @@
+ion-title {
+    font-weight: bold;
+    text-align: left;
+    color: white;
+}
+
+.grid1 {
+    background: #2C3539;
+}
+
+.title1 {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.small {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.small2 {
+    font-size: 12px;
+    text-align: center;
+}
+
+.small3 {
+    font-size: 12px;
+    text-align: left;
+}
+
+.title2 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 50px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.center2 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.btn1 {
+    --background: white;
+    --color: black;
+    width: 70%;
+    --background-hover: transparent;
+    --background-focused: transparent;
+    --border-radius: 30px;
+}
+
+ion-slides {
+    --bullet-background-active: white;
+}
+
+.card-icon {
+    font-size: 30px;
+    text-align: left;
+}
+
+.card-icon2 {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: left;
+}
+
+.card-icon3 {
+    margin-top: 5px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.card-slide {
+    width: 150px;
+}
+
+.trans1 {
+    font-weight: bold;
+    font-size: 12px;
+    text-align: left;
+}
+
+.trans2 {
+    font-weight: bold;
+    font-size: 12px;
+    text-align: right;
+}
+
+.trans3 {
+    margin-top: 5px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.trans-card1 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.avatar {
+    img {
+        height: 20px;
+        width: 20px;
+		margin: auto;
+		display: block;
+        justify-content: center;
+        border-radius: 50%;
+    }
+}
+
+.card2 {
+    background: white;
+}
+
+.trans-card2 {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.trans-card3 {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.padding2 {
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.padding3 {
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 5px;
+}
+
+.padding4 {
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.btn2 {
+    --background: transparent;
+    --color: white;
+    width: 70%;
+    border: 2px solid white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+    --border-radius: 30px;
+    border-radius: 30px;
+}
+
+.btn20 {
+    --background: transparent;
+    --color: white;
+    border: 2px solid white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+    --border-radius: 30px;
+    border-radius: 30px;
+}
+
+.btn22 {
+    --background: white;
+    --color: black;
+    border: 2px solid white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+    --border-radius: 30px;
+    border-radius: 30px;
+}
+
+.ionicons {
+    font-size: 25px;
+}
+
+.transactions {
+    margin-bottom: 30px;
+}
+
+ion-fab-button {
+    --background: #2C3539;
+    --background-activated: black;
+    --background-focused: black;
+    --background-hover: black;
+    --border-radius: 30px;
+    height: 50px;
+    width: 100px;
+}
+
+ion-fab {
+    margin-bottom: 10px;
+}
+
+.trans {
+    font-weight: bold;
+    font-size: 12px;
+    position: relative;
+    text-align: right;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo {
+    margin-top: 10px;
+    margin-left: 5%;
+    height: 50px;
+    width: auto;
+    position: relative;
+}
+
+.empty-avatar {
+    img {
+        height: 200px;
+        width: 200px;
+        display: block;
+        margin: auto;
+        justify-content: center;
+    }
+}
+
+.empty-title {
+    font-size: 12px;
+    text-align: center;
+    color: black;
+}

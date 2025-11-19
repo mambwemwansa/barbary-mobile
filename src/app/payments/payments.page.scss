@@ -1,0 +1,287 @@
+.margin {
+    margin-left: 5%;
+    margin-right: 5%;
+	margin-bottom: 20%;
+}
+
+.title {
+	margin-left: 5%;
+}
+
+
+.input-col2 {
+	margin-top: 10px;
+	margin-left: 5%;
+	margin-right: 5%;
+}
+
+.input-col222 {
+	margin-top: 20px;
+	margin-left: 5%;
+	margin-right: 5%;
+}
+
+.ion-item {
+	margin-top: 5px;
+	--border-radius: 5px;
+}
+
+.ion-label {
+	margin-top: 5px;
+	font-size: 12px;
+	color: #646464;
+}
+
+.input-col-margin {
+	margin-bottom: 3%;
+}
+
+.login-btn {
+	margin-top: 20px;
+    --background: #2C3539;
+    --color: white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+	}
+
+ion-segment-button {
+	font-size: 12px;
+	--border-color: black;
+	--color-checked: black;
+	--color: #646464;
+	--indicator-color: black;
+	text-transform: uppercase;
+}
+
+ion-toolbar {
+	--background: white;
+}
+
+.card02 {
+	height: 100%;
+	width: 100%;
+	border: 1px solid;
+	border-color: #c4c4c4 !important;
+	-webkit-box-shadow: 0 8px 14px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.1) !important;
+
+}
+
+.card2 {
+	margin-top: 20px;
+	margin-bottom: 10%;
+	width: 100%;
+	border: 1px solid;
+	border-color: #c4c4c4 !important;
+	-webkit-box-shadow: 0 8px 14px rgba(0, 0, 0, 0) !important;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0) !important;
+}
+
+.card22 {
+	margin-left: -0.5%;
+	width: 100%;
+	border: 1px solid;
+	border-color: black !important;
+	-webkit-box-shadow: 0 8px 14px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.1) !important;
+
+}
+
+.card-row {
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-top: 20px;
+	margin-bottom: 5%;
+}
+
+.back-icon-color3 {
+	font-size: 50px;
+	color: black;
+	text-align: center;
+}
+
+.back-icon-color33 {
+	font-size: 40px;
+	color: black;
+	text-align: center;
+}
+
+.cash {
+	margin-top: 20px;
+	font-size: 12px;
+	text-align: center;
+	font-weight: bold;
+	color: black;
+}
+
+.cash45 {
+	margin-bottom: 3%;
+	font-size: 12px;
+	text-align: left;
+	font-weight: bold;
+	color: black;
+}
+
+.cash450 {
+	margin-top: 20px;
+	font-size: 12px;
+	text-align: left;
+	font-weight: bold;
+	color: black;
+}
+
+.cash5 {
+	font-size: 25px;
+	text-align: left;
+	font-weight: bold;
+	color: black;
+}
+
+.cash2 {
+	margin-top: 20px;
+	margin-bottom: 5%;
+	font-size: 12px;
+	text-align: center;
+	color: #646464;
+}
+
+ion-checkbox {
+	--checkmark-color: white;
+	--background-checked: black;
+	--border-color-checked: black;
+	--size: 16px;
+	pointer-events: none;
+}
+
+.empty-list {
+	margin-top: 20px;
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-bottom: 10%;
+	text-align: center;
+	font-weight: bold;
+	color: #646464;
+	font-size: 12px;
+}
+
+.empty-avatar {
+	text-align: center;
+	margin-top: 30px;
+    img{
+        height: 150px;
+        width: 150px;
+ 		margin: auto;
+		display: block;
+    }
+}
+
+.margin-align {
+	margin-bottom: 20%;
+}
+
+.vendors-near1900 {
+	margin-left: 5%;
+	margin-right: 5%;
+}
+
+.vendors-near20 {
+	font-size: 10px;
+	color: #C4C4C4;
+	text-align: center;
+}
+
+.notifications-icon-color2 {
+	color: red;
+	font-size: 30px;
+	margin-right: 20%;
+}
+
+.card-marg {
+	margin-top: 10px;
+	margin-bottom: 5%;
+}
+
+.card-bg {
+	background: #2C3539;
+}
+
+.arrow-btn {
+	font-size: 40px;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: white;
+}
+
+.spin {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+}
+
+.spinner {
+	--color: black;
+}
+
+ion-card {
+	display: block;
+	margin: auto;
+}
+
+.vendor-sub-name3 {
+	font-size: 16px;
+	font-weight: bold;
+	color: black;
+	text-align: left;
+}
+
+.ion-thumbnail1 {
+	margin-top: 20px;
+	padding: 0px;
+	img {
+	    border-radius: 10px !important;
+		height: 40px !important;
+	}
+}
+
+.pay-cash {
+	font-size: 40px;
+}
+
+.ion-card2 {
+	height: 60px !important;
+	margin-top: 10px;
+}
+
+.card {
+    background: white !important;
+}
+
+.avatar {
+    img {
+        height: 20px;
+        width: 20px;
+		margin: auto;
+		display: block;
+        justify-content: center;
+        border-radius: 50%;
+    }
+}
+
+.title5 {
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+.icon-check {
+    font-size: 20px;
+    color: red;
+}
+
+.new-card {
+  margin-bottom: 10px !important;
+}

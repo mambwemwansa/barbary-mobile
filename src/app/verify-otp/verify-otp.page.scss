@@ -1,0 +1,39 @@
+ion-title {
+    text-align: left;
+}
+
+.title1 {
+    font-size: 12px;
+    text-align: center;
+}
+
+.title2 {
+    font-size: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.col1 {
+    margin-top: 10px;
+}
+
+ion-item {
+    --background: #c4c4c4;
+    border-radius: 10px;
+}
+
+.btn1 {
+    --background: #2C3539;
+    --color: white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+}
+
+.row3 {
+    margin-top: 30px;
+}
+
+.row4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}

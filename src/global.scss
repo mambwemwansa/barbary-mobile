@@ -1,0 +1,159 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Global styles applied across the entire app. 
+ * This is also the entry point for importing Ionic base and utility CSS.
+ * Docs: https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core Ionic styles (required) */
+@import "~@ionic/angular/css/core.css";
+
+/* Base styles */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import "~@ionic/angular/css/display.css";
+
+/* Utility styles */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+/* -------------------------------------------------------------------------- */
+/* Fonts */
+/* -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'JosefinSans';
+  src: url('./assets/font/Josefin_Sans/JosefinSans-Regular.ttf');
+}
+
+* {
+  font-family: 'JosefinSans';
+}
+
+$font-family-base: "JosefinSans";
+
+input, ion-label {
+  font-family: "JosefinSans" !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Button & FAB Tweaks */
+/* -------------------------------------------------------------------------- */
+ion-button,
+ion-fab-button {
+  --background-activated: transparent !important;
+  --background-focused: transparent !important;
+  --background-hover: transparent !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout Helpers */
+/* -------------------------------------------------------------------------- */
+.padding {
+  margin: 10px;
+}
+
+.center {
+  position: relative;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-58%, -50%);
+}
+
+.left {
+  position: relative;
+  text-align: left;
+  top: 50%;
+  left: 50%;
+  transform: translate(-58%, -50%);
+}
+
+.right {
+  position: relative;
+  text-align: right;
+  top: 50%;
+  left: 50%;
+  transform: translate(-58%, -50%);
+}
+
+.truncate {
+  margin: 0;
+  display: block;
+  overflow: hidden;
+  flex: 1;
+  font-size: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* App Backgrounds (Zambia Service Branding) */
+/* -------------------------------------------------------------------------- */
+.title-bg {
+  --background: #e5e5e5 !important;
+}
+
+.content-bg {
+  --ion-background-color: #e5e5e5;
+}
+
+.toolbar-bg {
+  --background: #2C3539; /* Zambia Dark Grey */
+}
+
+.white-bg {
+  --background: #ffffff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Color Tokens */
+/* -------------------------------------------------------------------------- */
+.black { color: #000; }
+.white { color: #fff; }
+.green { color: #008000; } /* Zambia Green */
+.red { color: #ff0000; }
+.grey { color: #666666; }
+
+/* -------------------------------------------------------------------------- */
+/* Modals */
+/* -------------------------------------------------------------------------- */
+.all-services .modal-wrapper {
+  position: absolute;
+  top: calc(100% - 70%) !important;
+  --height: 70%;
+  --border-radius: 30px 30px 0 0;
+}
+
+.payments .modal-wrapper {
+  position: absolute;
+  top: calc(100% - 80%) !important;
+  --height: 80%;
+  --border-radius: 30px 30px 0 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Loader */
+/* -------------------------------------------------------------------------- */
+.loader {
+  background-color: #2C3539;
+
+  ion-backdrop {
+    background-color: #2C3539;
+  }
+
+  .loading-wrapper {
+    color: #fff;
+    background-color: #2C3539;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-width: 90px;
+    min-height: 90px;
+    box-shadow: none;
+  }
+}

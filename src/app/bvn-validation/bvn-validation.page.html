@@ -1,0 +1,150 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">BVN Validation</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div class="title2 grey">
+        Ensure to use your own <b>Bank Verification Number</b>, any false information provided would result in a failed loan application and your account disabled
+      </div>
+    </ion-col>
+  </ion-row>
+
+
+  <ion-row (ionInput)="ionViewDidEnter()" class="padding row4">
+    <ion-col class="col1" size="12">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="bvn" placeholder="Bank Verification Number"></ion-input>
+        </ion-item>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="bvn" class="padding2 row4">
+    <ion-col size="12">
+      <div class="title3 grey">
+       Let's Verify Your Identity
+      </div>
+    </ion-col>
+  </ion-row>
+
+
+  <ion-row *ngIf="bvn" class="padding2">
+    <ion-col class="col1" size="6">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="first_name" placeholder="First Name"></ion-input>
+        </ion-item>
+        <span class="title3 red">
+          Must match your BVN
+        </span>
+    </ion-col>
+    <ion-col class="col1" size="6">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="last_name" placeholder="Last Name"></ion-input>
+        </ion-item>
+        <span class="title3 red">
+          Must match your BVN
+        </span>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="bvn" class="padding2">
+    <ion-col class="col1" size="12">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="middle_name" placeholder="Middle Name"></ion-input>
+        </ion-item>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="bvn" class="padding2">
+    <ion-col class="col1" size="6">
+        <ion-item lines="none">
+            <ion-datetime [(ngModel)]="date_of_birth" max="2000" displayFormat="DD-MM-YYYY" placeholder="Date of Birth"></ion-datetime>
+        </ion-item>
+        <span class="title3 red">
+          Must match your BVN
+        </span>
+    </ion-col>
+    <ion-col class="col1" size="6">
+          <ion-item lines="none">
+              <ion-select [(ngModel)]="gender" interface="action-sheet" [interfaceOptions]="genderHeader" placeholder="Gender">
+                <ion-select-option value="Male">Male</ion-select-option>
+                <ion-select-option value="Female">Female</ion-select-option>
+              </ion-select>
+              <ion-icon class="grey" slot="end" name="chevron-down-outline"></ion-icon>
+          </ion-item>
+          <span class="title3 red">
+            Must match your BVN
+          </span>
+      </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="bvn" class="padding2">
+    <ion-col class="col1" size="12">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="phone" placeholder="Mobile Number"></ion-input>
+        </ion-item>
+        <span class="title3 red">
+          Must match your BVN
+        </span>
+    </ion-col>
+  </ion-row>
+
+  <div *ngIf="bvn && !bank.account_name && !bank.account_number">
+  <ion-row class="padding row4">
+    <ion-col size="12">
+      <div class="title3 grey">
+       Disbursement Bank Account
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding2">
+      <ion-col size="12">
+          <ion-item lines="none">
+              <ion-select [(ngModel)]="bank" interface="action-sheet" (ionChange)="resolveAccount()" [interfaceOptions]="banksHeader" placeholder="Name of your Bank">
+                <ion-select-option *ngFor="let bank of banks" [value]="{bank_name: bank.name, bank_code: bank.code}">{{bank.name}}</ion-select-option>
+              </ion-select>
+              <ion-icon class="grey" slot="end" name="chevron-down-outline"></ion-icon>
+          </ion-item>
+      </ion-col>
+  </ion-row>
+
+  <ion-row class="padding2">
+      <ion-col class="col1" size="12">
+          <ion-item lines="none">
+              <ion-input (ionChange)="resolveAccount()" [(ngModel)]="account_number" placeholder="Bank Account Number"></ion-input>
+              <ion-spinner slot="end" class="red" *ngIf="showSpinner" name="crescent"></ion-spinner>
+          </ion-item>
+      </ion-col>
+  </ion-row>
+
+  <ion-row class="padding2">
+      <ion-col class="col1" size="12">
+          <ion-item lines="none">
+              <ion-input disabled [(ngModel)]="account_name" placeholder="Account Name"></ion-input>
+          </ion-item>
+          <ion-label *ngIf="showSpinner && !account_name" class="small">Unable to resolve bank account number, Try again</ion-label>
+      </ion-col>
+  </ion-row>
+  </div>
+
+  <ion-row class="padding row3">
+    <ion-col size="12">
+      <div>
+          <ion-button (click)="proceed()" class="btn1" expand="block">
+              Proceed
+          </ion-button>
+      </div>
+    </ion-col>
+  </ion-row>
+
+</ion-content>

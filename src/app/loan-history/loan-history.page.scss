@@ -1,0 +1,60 @@
+ion-title {
+    text-align: left;
+}
+
+.card {
+    background: white;
+}
+
+.amount {
+    margin-bottom: 1%;
+    font-weight: bold;
+    text-align: left;
+    font-size: 18px;
+}
+
+.amount2 {
+    text-align: left;
+    font-size: 12px;
+}
+
+.amount22 {
+    text-align: right;
+    font-size: 12px;
+}
+
+.amount3 {
+    margin-top: 5px;
+    font-weight: bold;
+    color: red;
+    text-align: right;
+    font-size: 18px;
+}
+
+.amount33 {
+    margin-top: 5px;
+    font-weight: bold;
+    color: green;
+    text-align: right;
+    font-size: 18px;
+}
+
+.empty-avatar {
+    img {
+        height: 200px;
+        width: 200px;
+        display: block;
+        margin: auto;
+        justify-content: center;
+    }
+}
+
+.empty-title {
+    font-size: 12px;
+    text-align: center;
+    color: black;
+}
+
+.empty {
+    margin-top: 30px;
+}

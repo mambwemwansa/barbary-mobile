@@ -1,0 +1,65 @@
+ion-title {
+    text-align: left;
+}
+
+.padding2 {
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 10px;
+    margin-bottom: -3%;
+}
+
+.small3 {
+    font-size: 12px;
+    text-align: left;
+}
+
+.trans-card1 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.avatar {
+    img {
+        height: 20px;
+        width: 20px;
+		margin: auto;
+		display: block;
+        justify-content: center;
+        border-radius: 50%;
+    }
+}
+
+.card2 {
+    background: white;
+}
+
+.trans-card2 {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.trans-card3 {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.empty-avatar {
+    img {
+        height: 200px;
+        width: 200px;
+        display: block;
+        margin: auto;
+        justify-content: center;
+    }
+}
+
+.empty-title {
+    font-size: 12px;
+    text-align: center;
+    color: black;
+}
+
+.empty {
+    margin-top: 30px;
+}

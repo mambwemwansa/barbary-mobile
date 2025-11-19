@@ -1,0 +1,134 @@
+ion-title {
+    text-align: left;
+}
+
+.row1 {
+    background: white;
+}
+
+.name {
+    font-size: 12px;
+}
+
+.name2 {
+    text-align: right;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+ion-item {
+    --background: transparent;
+    --padding-start: 0px;
+    --inner-padding-start: 0px;
+    --padding-start: 0px;
+    --highlight-color-focused: red;
+    --highlight-color-valid: red;
+    --highlight-color-invalid: red;
+    --border-color: red;
+    --border-style: solid;
+}
+
+ion-input {
+    --color: red;
+    font-size: 40px;
+}
+
+.small {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.row2 {
+    margin-top: 10px;
+    background: white;
+}
+
+.col1 {
+    border-top: 1px solid #c4c4c4;
+}
+
+.title20 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.title21 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+.title30 {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.title301 {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.title31 {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.loan-icon {
+    font-size: 20px;
+    top: 5px;
+    position: relative;
+}
+
+.hr {
+    color: #c4c4c4;
+}
+
+.avatar {
+    img {
+        height: 20px;
+        width: 20px;
+		margin: auto;
+		display: block;
+        justify-content: center;
+        border-radius: 50%;
+    }
+}
+
+.btn1 {
+    --background: #2C3539;
+    --color: white;
+    --background-hover: transparent;
+    --background-focused: transparent;
+}
+
+.row3 {
+    margin-top: 20px;
+}
+
+.chips {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.chip {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.chip1 {
+    font-size: 12px;
+    font-weight: bold;
+    background: red;
+    color: white;
+    border-color: red;
+}
+
+ion-select {
+    width: 100% !important;
+    text-align: right !important;
+}
+
+.account {
+    margin-top: 5px;
+}

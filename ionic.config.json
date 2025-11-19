@@ -1,0 +1,8 @@
+{
+  "name": "LoanApp",
+  "integrations": {
+    "cordova": {},
+    "capacitor": {}
+  },
+  "type": "angular"
+}

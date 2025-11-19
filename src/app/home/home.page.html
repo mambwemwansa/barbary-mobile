@@ -1,0 +1,313 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <!-- <ion-buttons (click)="openAllServices()" slot="end">
+      <ion-button>
+          <ion-icon class="white ionicons" name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons> -->
+    <ion-buttons (click)="goToNotifications()" slot="end">
+      <ion-button>
+          <ion-icon class="white ionicons" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-title>Loan App</ion-title>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-bg">
+
+<ion-refresher pullFactor="0.5" pullMin="100" pullMax="200" slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+</ion-refresher>
+
+<ion-grid class="grid1">
+
+<!-- New loans -->
+<ion-slides *ngIf="pending_loans.length === 0" [options]="loanSlideOpts" pager="true">
+  <ion-slide *ngFor="let item of loan_limits.types" >
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div *ngIf="item.name === 'instant_cash_loan'" class="title1 grey">
+        Your Instant Cash Loan Limit
+      </div>
+      <div *ngIf="item.name === 'mobile_topup_loan'" class="title1 grey">
+        Your Mobile Topup Loan Limit
+      </div>
+      <div *ngIf="item.name === 'business_loan'" class="title1 grey">
+        Your Business Loan Limit
+      </div>
+      <div *ngIf="item.name === 'utility_loan'" class="title1 grey">
+        Your Utility Loan Limit
+      </div>
+    </ion-col>
+    <ion-col size="12">
+      <div *ngIf="item.name === 'instant_cash_loan'" class="title2 white">
+        <span class="small grey">{{loan_limits.country_currency_symbol}}</span> {{item.max_amount | number:'.2-2'}}
+      </div>
+      <div *ngIf="item.name === 'mobile_topup_loan'" class="title2 white">
+        <span class="small grey">{{loan_limits.country_currency_symbol}}</span> {{item.max_amount | number:'.2-2'}}
+      </div>
+      <div *ngIf="item.name === 'business_loan'" class="title2 white">
+        <span class="small grey">{{loan_limits.country_currency_symbol}}</span> {{item.max_amount | number:'.2-2'}}
+      </div>
+      <div *ngIf="item.name === 'utility_loan'" class="title2 white">
+        <span class="small grey">{{loan_limits.country_currency_symbol}}</span> {{item.max_amount | number:'.2-2'}}
+      </div>
+    </ion-col>
+    <ion-col size="12">
+      <div class="center2">
+        <ion-button (click)="addRates(loan_limits, item)" class="btn1">
+              Apply Now
+        </ion-button>
+      </div>
+    </ion-col>
+  </ion-row>
+  </ion-slide>
+</ion-slides>
+
+<!-- Pending loans -->
+<ion-slides *ngIf="pending_loans.length > 0" pager="true" [options]="loanSlideOpts">
+  <ion-slide *ngFor="let item of pending_loans">
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div class="title1 grey">
+        Your Next Repayment Amount
+      </div>
+    </ion-col>
+    <ion-col size="12">
+      <div class="title2 white">
+        <span class="small grey">{{item.country_currency_symbol}}</span> {{item.total | number:'.2-2'}}
+      </div>
+    </ion-col>
+    <ion-col *ngIf="item.overdue_charge > 0" size="12">
+      <div class="title1 grey">
+        Overdue Charges: <span class="red">{{item.country_currency_symbol}}{{item.overdue_charge | number:'.2-2'}}</span>
+      </div>
+    </ion-col>
+    <ion-col size="12">
+      <div class="title1 grey">
+        Due Date: <span class="white">{{item.end_date_str | date: 'd MMM, y'}}</span>
+      </div>
+    </ion-col>
+    <ion-col *ngIf="item.status === 'disbursing'" size="12">
+      <div class="center2">
+        <ion-button (click)="goToLoanDetails(item)" class="btn22">
+              Disbursing
+        </ion-button>
+      </div>
+    </ion-col>
+    <ion-col *ngIf="item.status !== 'disbursing'" size="6">
+      <div class="center2">
+        <ion-button expand="block"  (click)="goToLoanDetails(item)" class="btn20">
+              Repayment
+        </ion-button>
+      </div>
+    </ion-col>
+    <ion-col *ngIf="item.status !== 'disbursing'" size="6">
+      <div class="center2">
+        <ion-button (click)="extendDueDate(item)" expand="block" class="btn22">
+              Extend Due Date
+        </ion-button>
+      </div>
+    </ion-col>
+  </ion-row>
+  </ion-slide>
+</ion-slides>
+
+  <ion-row class="padding3">
+    <ion-col size="12">
+      <div class="small2 grey">
+        Keep your account active, build trust and repay your loans on time to increase your limits
+      </div>
+    </ion-col>
+  </ion-row>
+
+
+  <ion-slides [options]="cardSlideOpts">
+      <ion-slide *ngFor="let item of loan_limits.types">
+
+      <ion-card *ngIf="item.name === 'instant_cash_loan'" (click)="addRates(loan_limits, item)" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="cash-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                Instant <br>Cash Loan
+            </div>
+            <div class="card-icon3 grey">
+                Up to N100,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+
+      <ion-card *ngIf="item.name === 'mobile_topup_loan'" (click)="addRates(loan_limits, item)" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                Airtime / <br>Data Loan
+            </div>
+            <div class="card-icon3 grey">
+                Up to N20,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+
+      <ion-card *ngIf="item.name === 'business_loan'" (click)="addRates(loan_limits, item)" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="business-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                Business <br>Loan
+            </div>
+            <div class="card-icon3 grey">
+                Up to N2,000,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+
+      <ion-card *ngIf="item.name === 'utility_loan'" (click)="addRates(loan_limits, item)" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="home-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                Utility <br>Loan
+            </div>
+            <div class="card-icon3 grey">
+                Up to N50,000
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+
+      </ion-slide>
+
+      <ion-slide>
+      <ion-card (click)="unavailable()" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="card-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                Virtual <br>Cards
+            </div>
+            <div class="card-icon3 grey">
+                USD, NGN Cards
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+      </ion-slide>
+
+      <ion-slide>
+      <ion-card (click)="unavailable()" class="card-slide card2">
+        <ion-row class="padding">
+          <ion-col size="12">
+            <div class="card-icon black">
+                <ion-icon name="file-tray-stacked-outline"></ion-icon>
+            </div>
+            <div class="card-icon2 black">
+                My <br>Accounts
+            </div>
+            <div class="card-icon3 grey">
+                USD, NGN Accounts
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card>
+      </ion-slide>
+
+  </ion-slides>
+
+  </ion-grid>
+
+
+  <div class="transactions">
+
+  <ion-row class="padding">
+    <ion-col size="9.5">
+      <div class="trans1 black">
+       Recent Transactions
+      </div>
+    </ion-col>
+    <ion-col size="2">
+      <div (click)="goToTransactionHistory()" class="trans black">
+        View all
+      </div>
+    </ion-col>
+    <ion-col size="0.5">
+      <div (click)="goToTransactionHistory()" class="trans black">
+        <ion-icon name="caret-forward-outline"></ion-icon>
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <span *ngFor="let item of transactions | slice:0:5">
+  <ion-row class="padding2">
+    <ion-col size="12">
+      <div class="small3 grey">
+       {{item.createdAt | date: 'd MMM y'}} - {{item.createdAt | date: 'shortTime'}}
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-card class="card2">
+    <ion-row class="padding">
+      <ion-col size="2">
+        <div class="avatar center">
+          <img src="assets/icon/receipt.png">
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="trans-card2 black truncate">
+          {{item.title | titlecase}}
+        </div>
+        <div class="trans-card3 grey truncate">
+          {{item.sub_title}}
+        </div>
+      </ion-col>
+      <ion-col size="4">
+        <div class="trans-card1 right black">
+          {{item.country_currency_symbol}}{{item.amount | number:'.2-2'}}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+  </span>
+
+  <div *ngIf="transactions.length === 0" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/pay.svg">
+    </div>
+    <div class="empty-title">
+      You have not started any transactions yet!
+    </div>
+  </div>
+
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToProfile()">
+        My Profile
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

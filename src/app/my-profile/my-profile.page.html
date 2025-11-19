@@ -1,0 +1,190 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+      <ion-buttons (click)="goToHome()" slot="start">
+        <ion-button>
+            <ion-icon class="white ionicons" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    <!-- <ion-buttons (click)="openAllServices()" slot="end">
+      <ion-button>
+          <ion-icon class="white ionicons" name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons> -->
+    <ion-buttons (click)="goToNotifications()" slot="end">
+      <ion-button>
+          <ion-icon class="white ionicons" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+
+<ion-content [fullscreen]="true" class="content-bg">
+
+  <ion-row class="row1">
+    <ion-col size="12">
+      <ion-row (click)="goToViewProfile()" class="padding">
+        <ion-col size="2.5">
+          <div class="avatar">
+            <img src="{{user.user.avatar || 'assets/svg/avatar.svg'}}">
+          </div>
+        </ion-col>
+        <ion-col size="7.5">
+          <div class="head white truncate">
+            {{user.user.first_name | uppercase}} {{user.user.middle_name | uppercase}} {{user.user.last_name | uppercase}}
+          </div>
+          <div class="head2 grey">
+            BVN: {{bvn}}
+          </div>
+        </ion-col>
+        <ion-col size="2">
+          <div class="white right">
+            <ion-icon class="loan-icon" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="pending_loans.length > 0" class="padding2 row2">
+    <ion-col size="12">
+      <div class="failure white">
+        Failure to repay your loan on time would result in a lower credit limit
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-card *ngFor="let item of pending_loans" class="card1">
+    <ion-row class="padding">
+      <ion-col size="6">
+        <div class="loans black">
+          My Loan
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="chips">
+          <ion-chip (click)="goToLoanDetails(item)" class="chip1" outline="true">
+            <ion-label>View Details</ion-label>
+          </ion-chip>
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="small1">
+          Repayment Amount
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="small1">
+          Next Due Date
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="loans2 black">
+          <span class="small3 black">{{item.country_currency_symbol}}</span> {{item.total | number:'.2-2'}}
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="loans black">
+          {{item.end_date_str | date: 'MMM. d, yyyy'}}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+
+  <ion-card class="card1">
+    <ion-row (click)="goToLoanHistory()" class="padding col1">
+      <ion-col size="1.5">
+        <div>
+          <ion-icon class="black loan-icon2" name="cash-outline"></ion-icon>
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="black head3">
+          Loan History
+        </div>
+      </ion-col>
+      <ion-col size="2">
+        <div class="grey right">
+          <ion-icon class="loan-icon2" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row (click)="goToTransactionHistory()" class="padding col1">
+      <ion-col size="1.5">
+        <div>
+          <ion-icon class="black loan-icon2" name="receipt-outline"></ion-icon>
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="black head3">
+          Transaction History
+        </div>
+      </ion-col>
+      <ion-col size="2">
+        <div class="grey right">
+          <ion-icon class="loan-icon2" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row (click)="goToForgotPassword()" class="padding col1">
+      <ion-col size="1.5">
+        <div>
+          <ion-icon class="black loan-icon2" name="lock-closed-outline"></ion-icon>
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="black head3">
+          Change Password
+        </div>
+      </ion-col>
+      <ion-col size="2">
+        <div class="grey right">
+          <ion-icon class="loan-icon2" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row (click)="logout()" class="padding">
+      <ion-col size="1.5">
+        <div>
+          <ion-icon class="black loan-icon2" name="log-out-outline"></ion-icon>
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="black head3">
+          Logout
+        </div>
+      </ion-col>
+      <ion-col size="2">
+        <div class="grey right">
+          <ion-icon class="loan-icon2" name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+
+
+  <ion-row class="row5">
+    <ion-col size="12">
+      <div class="small2 black">
+        For support or assistance, feel free to reach out to us
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row7">
+    <ion-col size="3">
+
+    </ion-col>
+    <ion-col (click)="goToWhatsappSupport()" size="6">
+      <div class="icon3">
+        <ion-icon class="black" name="logo-whatsapp"></ion-icon>
+      </div>
+    </ion-col>
+    <ion-col size="3">
+
+    </ion-col>
+  </ion-row>
+
+</ion-content>

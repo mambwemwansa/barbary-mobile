@@ -1,0 +1,94 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons (click)="addBankOrCard()" slot="end">
+      <ion-button>
+          <ion-icon class="white" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Manage Banks & Cards</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="content-bg">
+
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div class="bank grey">
+        Bank Accounts
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-card *ngFor="let item of banks" (click)="changeDefaultBankOrCard('bank', item.bank_id)" class="card">
+    <ion-row class="padding">
+      <ion-col size="2">
+        <div class="avatar">
+          <img src="assets/icon/bank.png">
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="title5 black truncate">
+          {{item.bank_name | uppercase}} ({{item.account_number.substr(-4)}})
+        </div>
+      </ion-col>
+      <ion-col size="1.5">
+        <div *ngIf="item.is_default" class="center icon-check">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+
+  <div *ngIf="banks.length === 0" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/vault.svg">
+    </div>
+    <div class="empty-title">
+      You have not linked any bank accounts!
+    </div>
+  </div>
+
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div class="bank grey">
+        Cards
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-card *ngFor="let item of cards" (click)="changeDefaultBankOrCard('card', item.card_id)" class="card">
+    <ion-row class="padding">
+      <ion-col size="2">
+        <div class="avatar">
+          <img src="assets/icon/card.png">
+        </div>
+      </ion-col>
+      <ion-col size="8.5">
+        <div class="title5 black truncate">
+          {{item.card_brand | uppercase}} ({{item.card_number.substr(-4)}})
+        </div>
+      </ion-col>
+      <ion-col size="1.5">
+        <div *ngIf="item.is_default" class="center icon-check">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+
+  <div *ngIf="cards.length === 0" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/card.svg">
+    </div>
+    <div class="empty-title">
+      You have not linked any cards!
+    </div>
+  </div>
+
+</ion-content>

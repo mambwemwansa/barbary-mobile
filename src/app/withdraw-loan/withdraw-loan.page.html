@@ -1,0 +1,198 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Withdraw Loan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-bg">
+
+  <ion-row class="row1">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name grey">
+            Loan Amount
+          </div>
+        </ion-col>
+        <ion-col size="12">
+          <ion-item>
+            <div slot="start" class="small grey">
+              {{loan_limits.country_currency_symbol}}
+            </div>
+            <ion-input (ionChange)="calculateTotal()" type="number" max="{{loan.max_amount}}" min="{{loan.min_amount}}" [(ngModel)]="amount"></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name grey">
+            Loan Duration
+          </div>
+        </ion-col>
+        <ion-col size="12">
+          <div class="chips">
+              <span *ngFor="let item of loan.duration">
+                <ion-chip *ngIf="!loan_duration.selected" (click)="selectDuration(item, 'true')" class="chip gey" outline="true">
+                  <ion-label>{{item.period}} {{item.duration | titlecase}}</ion-label>
+                </ion-chip>
+              </span>
+              <ion-chip *ngIf="loan_duration.selected" (click)="selectDuration()" class="chip1" outline="true">
+                <ion-label>{{loan_duration.period}} {{loan_duration.duration | titlecase}}</ion-label>
+              </ion-chip>
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div class="title20 black">
+            Loan Type
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div *ngIf="loan.name === 'instant_cash_loan'" class="title21 black">
+             Instant Cash Loan 
+          </div>
+          <div *ngIf="loan.name === 'mobile_topup_loan'" class="title21 black">
+             Mobile Topup Loan 
+          </div>
+          <div *ngIf="loan.name === 'business_loan'" class="title21 black">
+             Business Loan 
+          </div>
+          <div *ngIf="loan.name === 'utility_loan'" class="title21 black">
+             Utility Loan 
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="5">
+          <div class="title301 black">
+            Loan Purpose
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="7">
+            <ion-item lines="none">
+                <ion-select [(ngModel)]="purpose" interface="action-sheet" [interfaceOptions]="loanPurposeHeader">
+                  <ion-select-option class="select" *ngFor="let item of loan_purpose" [value]="item.name">{{item.name}}</ion-select-option>
+                </ion-select>
+            </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="12">
+          <div class="name grey">
+            Repayment Schedule
+          </div>
+        </ion-col>
+        <ion-col size="6">
+          <div class="title20 black">
+            Interest
+          </div>
+        </ion-col>
+        <ion-col  size="6">
+          <div class="title21 black">
+            <span class="small">{{loan_limits.country_currency_symbol}}</span> {{interest | number:'.2-2' || 0}}
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div class="title20 black">
+            Total Due
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div class="title21 black">
+              <span class="small">{{loan_limits.country_currency_symbol}}</span> {{total_amount | number:'.2-2' || 0}}
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div class="title30 black">
+            Due Date
+          </div>
+        </ion-col>
+        <ion-col class="col1" size="6">
+          <div class="title31 black">
+             {{due_date || 'N/A'}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="loan.name === 'instant_cash_loan' && bank.bank_name || loan.name === 'business_loan && bank.bank_name'" class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="8">
+          <div class="name grey">
+            Disbursement Account
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div (click)="goToManageBanks()" class="name2 red">
+            Change
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="2">
+          <div class="avatar center">
+            <img src="assets/icon/bank.png">
+          </div>
+        </ion-col>
+        <ion-col size="10">
+          <div class="account">
+            {{bank.bank_name | uppercase}} ({{bank.account_number.substr(-4)}})
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="loan.name === 'mobile_topup_loan'" class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="8">
+          <div class="name grey">
+            Beneficiary
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div class="name2 red">
+            Change
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="2">
+          <div class="avatar center">
+            <img src="assets/demo/zenith.png">
+          </div>
+        </ion-col>
+        <ion-col size="10">
+          <div>
+            09053448854 (MTN Nigeria)
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding row3">
+    <ion-col size="12">
+      <div>
+          <ion-button (click)="withdrawLoan()" class="btn1" expand="block">
+              Withdraw
+          </ion-button>
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-content>

@@ -1,0 +1,59 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="dismiss()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">OTP Verification</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-row class="padding row4">
+    <ion-col size="12">
+      <div *ngIf="phone" class="title1 grey">
+        We have sent a 6 digit code to the phone number ending in
+      </div>
+      <div *ngIf="email" class="title1 grey">
+        We have sent a 6 digit code to this email
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div *ngIf="phone" class="title2 black">
+        *******{{phone.substr(-4)}}
+      </div>
+      <div *ngIf="!phone && email" class="title2 black">
+        {{email}}
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding">
+    <ion-col class="col1" size="12">
+        <ion-item lines="none">
+            <ion-input [(ngModel)]="input_otp" placeholder="OTP Code"></ion-input>
+        </ion-item>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding row3">
+    <ion-col size="12">
+      <div>
+          <ion-button (click)="verifyOtp()" class="btn1" expand="block">
+              Proceed
+          </ion-button>
+      </div>
+    </ion-col>
+    <!-- <ion-col size="12">
+      <div class="title1 grey">
+        Didn't receive the code? <span class="red"><u>Resend</u></span>
+      </div>
+    </ion-col> -->
+  </ion-row>
+
+</ion-content>

@@ -1,0 +1,135 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="title-bg">
+    <ion-buttons class="title" slot="start">
+      AMOUNT:&nbsp;<span class="flame-color">{{country_currency_short}} {{amount || '0' | number:'.2-2'}}</span>
+  </ion-buttons>
+  <ion-buttons (click)="dismissBtn()" slot="end">
+    <ion-button>
+     <ion-icon class="notifications-icon-color2" name="close-outline"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-bg" fullscreen>
+
+  <div  *ngIf="!loading" class="margin">
+
+    <ion-segment mode="md" name="accountType" [(ngModel)]="type" value="payments">
+      <ion-segment-button value="payments">
+        <ion-icon name="cash-outline"></ion-icon>
+        <ion-label>GATEWAYS</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cards">
+        <ion-icon name="card-outline"></ion-icon>
+        <ion-label>CARDS</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+<!-- payments segment -->
+
+    <div  [ngSwitch]="type">
+      <div *ngSwitchCase="'payments'">
+
+    <div class="margin-reverse">
+        <div class="cash2"> Choose a preferred payment method </div>
+
+        <ion-row>
+          <ion-col size="12">
+            <ion-card disabled (click)="payWithCash()" class="card ion-card2">
+              <ion-list class="white-bg" lines="none">
+                <ion-item class="white-bg">
+                  <ion-thumbnail slot="start">
+                    <div class="ion-thumbnail1">
+                      <ion-icon class="flame-color pay-cash" name="cash-outline"></ion-icon>
+                    </div>
+                  </ion-thumbnail>
+                  <ion-label class="vendor-sub-name3">
+                        Pay with Cash
+                  </ion-label>
+                  <ion-checkbox [(ngModel)]="cash" slot="end"></ion-checkbox>
+                </ion-item>
+              </ion-list>
+            </ion-card>
+
+          <ion-card (click)="changeSelection(item)" *ngFor="let item of paymentMethods" class="card ion-card2">
+                <ion-list class="white-bg" lines="none">
+                  <ion-item class="white-bg">
+                    <ion-thumbnail slot="start">
+                      <div class="ion-thumbnail1">
+                        <img src="{{item.payment_method_avatar}}">
+                      </div>
+                    </ion-thumbnail>
+                    <ion-label class="vendor-sub-name3">
+                          Pay with {{item.payment_method_name | titlecase}}
+                    </ion-label>
+                    <ion-checkbox [(ngModel)]="item.isChecked" slot="end"></ion-checkbox>
+                  </ion-item>
+                </ion-list>
+          </ion-card>
+        </ion-col>
+        </ion-row>
+
+    </div>
+
+    </div>
+    </div>
+
+
+    <!-- Cards segment -->
+
+    <div  [ngSwitch]="type">
+      <div *ngSwitchCase="'cards'">
+
+          <!-- Card present -->
+        <div *ngIf="cards.length > 0" class="cash2"> Choose a preferred payment method </div>
+
+          <ion-card *ngFor="let item of cards" (click)="changeDefaultBankOrCard('card', item.card_id)" class="card new-card">
+            <ion-row class="padding">
+              <ion-col size="2">
+                <div class="avatar">
+                  <img src="assets/icon/card.png">
+                </div>
+              </ion-col>
+              <ion-col size="8.5">
+                <div class="title5 black truncate">
+                  {{item.card_brand | uppercase}} ({{item.card_number.substr(-4)}})
+                </div>
+              </ion-col>
+              <ion-col size="1.5">
+                <div *ngIf="item.is_default" class="center icon-check">
+                  <ion-icon name="checkmark-done-outline"></ion-icon>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-card>
+
+          <ion-button *ngIf="cards.length > 0" (click)="payWithCard()" expand="block" class="login-btn">Pay with Card</ion-button>
+
+          <!-- No card present -->
+          <div *ngIf="cards.length === 0">
+            <div class="empty-avatar">
+              <img src="assets/slides/card.svg">
+            </div>
+            <div class="empty-list">
+            You have not linked any cards at the moment
+            </div>
+            <ion-button (click)="addCard()" expand="block" class="login-btn" >Link a Debit/Credit Card</ion-button>
+          </div>
+
+    </div>
+    </div>
+
+  </div>
+
+		<!-- Skeleton screen -->
+    <div  *ngIf="loading">
+
+      <div class="spin">
+        <ion-spinner class="spinner" name="crescent"></ion-spinner>
+      </div>
+
+    </div>
+
+
+</ion-content>

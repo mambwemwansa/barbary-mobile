@@ -1,0 +1,70 @@
+/*
+ * Zanaco Onboarding / Slides Theme
+ * ----------------------------------------------------------------------------
+ * Styles for intro slides and Zanaco brand alignment.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Slides */
+/* -------------------------------------------------------------------------- */
+ion-slides {
+  height: 85%;
+  --bullet-background-active: #000000; /* Zanaco black */
+}
+
+ion-content {
+  --ion-background-color: #ffffff; /* White background */
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography */
+/* -------------------------------------------------------------------------- */
+h1 {
+  position: absolute;
+  bottom: 120px;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+ion-label {
+  margin-left: 5%;
+  margin-right: 5%;
+  position: absolute;
+  bottom: 50px;
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Images (per slide) */
+/* -------------------------------------------------------------------------- */
+.image1 img {
+  height: 300px;
+  width: 300px;
+}
+
+.image2 img {
+  height: 330px;
+  width: 330px;
+}
+
+.image3 img {
+  height: 270px;
+  width: 270px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout Helpers */
+/* -------------------------------------------------------------------------- */
+.row3 {
+  margin-top: 20px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons */
+/* -------------------------------------------------------------------------- */
+.btn1 {
+  --background: #eb0023;  /* Zanaco dark grey */
+  --color: #ffffff;       /* White text */
+  --background-hover: transparent;
+  --background-focused: transparent;
+}

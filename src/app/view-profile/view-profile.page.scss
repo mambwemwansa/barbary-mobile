@@ -1,0 +1,53 @@
+ion-title {
+    text-align: left;
+}
+
+.row1 {
+    background: white;
+}
+
+.row2 {
+    margin-top: 10px;
+    background: white;
+}
+
+.name {
+    margin-top: 3%;
+    font-size: 12px;
+}
+
+.name2 {
+    margin-top: 5%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.avatar {
+    img {
+        height: 70px;
+        width: 70px;
+		margin: auto;
+        display: flex;
+        float: right;
+        border-radius: 50%;
+    }
+}
+
+.icon1 {
+    font-size: 30px;
+    text-align: right;
+}
+
+.title1 {
+    margin-top: 2%;
+    text-align: left;
+    font-size: 16px;
+}
+
+.title2 {
+    text-align: left;
+}
+
+.title3 {
+    font-size: 12px;
+}

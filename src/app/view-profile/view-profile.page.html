@@ -1,0 +1,114 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">View Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="content-bg">
+
+  <ion-row class="row1">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="9">
+          <div class="name grey">
+            Full Name
+          </div>
+          <div class="name2 black">
+            {{user.user.first_name | uppercase}} {{user.user.middle_name | uppercase}} {{user.user.last_name | uppercase}}
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="avatar">
+            <img src="{{user.user.avatar || 'assets/svg/avatar.svg'}}">
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+    <ion-col size="12">
+        <ion-row (click)="goToBankCards()" class="padding">
+          <ion-col size="9">
+            <div class="title1 black">
+              Manage Banks & Cards
+            </div>
+          </ion-col>
+          <ion-col size="3">
+            <div class="icon1 grey">
+                <ion-icon name="chevron-forward-outline"></ion-icon>
+            </div>
+          </ion-col>
+        </ion-row>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row2">
+    <ion-col size="12">
+      <ion-row class="padding">
+        <ion-col size="6">
+         <div class="title2 black">
+          Gender
+         </div>
+        </ion-col>
+        <ion-col size="6">
+         <div class="title3 grey right">
+          {{user.profile.gender || 'N/a' | titlecase}}
+         </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="6">
+         <div class="title2 black">
+          Date of Birth
+         </div>
+        </ion-col>
+        <ion-col size="6">
+         <div class="title3 grey right">
+          {{user.profile.date_of_birth | date: 'dd-MM-YYYY'}}
+         </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="6">
+         <div class="title2 black">
+          Bank Verification Number
+         </div>
+        </ion-col>
+        <ion-col size="6">
+         <div class="title3 grey right">
+          {{user.profile.bvn || 'N/a' | titlecase}}
+         </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="6">
+         <div class="title2 black">
+          Email Address
+         </div>
+        </ion-col>
+        <ion-col size="6">
+         <div class="title3 grey right">
+          {{user.user.email || 'N/a' | titlecase}}
+         </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="padding">
+        <ion-col size="6">
+         <div class="title2 black">
+          Phone Number
+         </div>
+        </ion-col>
+        <ion-col size="6">
+         <div class="title3 grey right">
+          {{user.user.phone || 'N/a'}}
+         </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+
+</ion-content>

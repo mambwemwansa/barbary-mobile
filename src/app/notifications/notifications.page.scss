@@ -1,0 +1,54 @@
+ion-title {
+    text-align: left;
+}
+
+ion-content {
+    --ion-background-color: white;
+}
+
+.avatar {
+    img {
+        height: 50px;
+        width: 50px;
+		margin: auto;
+		display: block;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    margin-bottom: 5%;
+}
+
+.trans-card2 {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.trans-card3 {
+    margin-top: 5px;
+    margin-bottom: 5%;
+    font-size: 12px;
+}
+
+.col1 {
+    border-bottom: 1px solid #c4c4c4;
+}
+
+.empty-avatar {
+    img {
+        height: 200px;
+        width: 200px;
+        display: block;
+        margin: auto;
+        justify-content: center;
+    }
+}
+
+.empty-title {
+    font-size: 12px;
+    text-align: center;
+    color: black;
+}
+
+.empty {
+    margin-top: 30px;
+}

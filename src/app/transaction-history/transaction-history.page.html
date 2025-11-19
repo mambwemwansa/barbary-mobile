@@ -1,0 +1,56 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Transaction History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-bg">
+
+  <span *ngFor="let item of transactions">
+  <ion-row class="padding2">
+    <ion-col size="12">
+      <div class="small3 grey">
+        {{item.createdAt | date: 'd MMM y'}} - {{item.createdAt | date: 'shortTime'}}
+      </div>
+    </ion-col>
+  </ion-row>
+  
+  <ion-card class="card2">
+    <ion-row class="padding">
+      <ion-col size="2">
+        <div class="avatar center">
+          <img src="assets/icon/receipt.png">
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="trans-card2 black truncate">
+          {{item.title | titlecase}}
+        </div>
+        <div class="trans-card3 grey truncate">
+          {{item.sub_title}}
+        </div>
+      </ion-col>
+      <ion-col size="4">
+        <div class="trans-card1 right black">
+          {{item.country_currency_symbol}}{{item.amount | number:'.2-2'}}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card>
+  </span>
+
+  <div *ngIf="transactions.length === 0" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/transactions.svg">
+    </div>
+    <div class="empty-title">
+      You have not started any transactions yet!
+    </div>
+  </div>
+
+</ion-content>

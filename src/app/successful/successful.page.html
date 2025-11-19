@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true">
+
+  <ion-row class="padding row4">
+    <ion-col size="12">
+      <div class="title1 black">
+        SUCCESSFUL
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <div class="avatar">
+    <img src="assets/svg/success.svg">
+  </div>
+
+  <ion-row class="padding">
+    <ion-col size="12">
+      <div class="title2 black">
+        You should receive your disbursement soon.
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row5 padding">
+    <ion-col size="12">
+      <div class="small2 black">
+        If nothing is received after 24 hours, please do not hesitate to reach out to us
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="row7">
+    <ion-col (click)="callSupport()" size="5">
+      <div class="icon1">
+        <ion-icon class="black" name="call-outline"></ion-icon>
+      </div>
+    </ion-col>
+    <ion-col size="2">
+      <div class="center">
+        |
+      </div>
+    </ion-col>
+    <ion-col (click)="goToWhatsappSupport()" size="5">
+      <div class="icon2">
+        <ion-icon class="black" name="logo-whatsapp"></ion-icon>
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="padding row3">
+    <ion-col size="12">
+      <div>
+          <ion-button (click)="goHome()" class="btn1" expand="block">
+              Home
+          </ion-button>
+      </div>
+    </ion-col>
+    <ion-col size="12">
+      <div (click)="rateOnPlayStore()" class="title2 red">
+       Rate Us on Google Play Store
+      </div>
+    </ion-col>
+  </ion-row>
+
+</ion-content>

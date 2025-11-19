@@ -1,0 +1,45 @@
+<ion-header mode="md" class="ion-no-border">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons (click)="goBack()" slot="start">
+      <ion-button>
+          <ion-icon class="white" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons (click)="clearNotifications()" slot="end">
+      <ion-button>
+          <ion-icon class="white" name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="white">Notifications</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-row *ngFor="let item of notifications" class="padding col1">
+    <ion-col size="2">
+      <div class="avatar center">
+        <img src="assets/icon/notification.png">
+      </div>
+    </ion-col>
+    <ion-col size="10">
+      <div class="trans-card2 black">
+        {{item.title | titlecase}}
+      </div>
+      <div class="trans-card3 grey">
+        {{item.body}}
+      </div>
+    </ion-col>
+  </ion-row>
+
+  <div *ngIf="!notifications" class="empty">
+    <div class="empty-avatar">
+      <img src="assets/svg/notifications.svg">
+    </div>
+    <div class="empty-title">
+      You don't have any new notifications!
+    </div>
+  </div>
+
+  
+</ion-content>
